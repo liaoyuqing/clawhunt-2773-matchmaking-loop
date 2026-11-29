@@ -27,7 +27,7 @@ pip install -r requirements.txt
 python -m pytest -v
 ```
 
-预期输出：`7 passed`（详见 `docs/checks/pytest-verbose.log`）。
+预期输出：`7 passed`（详见 `docs/checks/pytest-verbose.log`；另有一份从公开仓库匿名下载的干净副本运行结果 `docs/checks/clean-pytest.log`，同样 `7 passed`、退出码 0）。
 
 启动桩服务（可选，手动联调用；**主机与端口只从环境变量读取**）：
 
