@@ -23,6 +23,7 @@ from __future__ import annotations
 from typing import List
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import HTMLResponse
 
 from .models import (
     IntentionState,
@@ -34,6 +35,7 @@ from .models import (
 from .services.privacy import build_mini_detail, strip_contact
 from .stubs.room_booking import book_room
 from .store import store
+from .webapp import MINI_HTML, WORKBENCH_HTML
 
 app = FastAPI(title="Memberspace Matchmaking Closed Loop (stub)")
 
@@ -186,6 +188,27 @@ def mini_timeline(viewer_org_id: int = Query(...)):
             for e in entries
         ],
     }
+
+
+@app.get("/api/v1/meetings/by-recommendation/{rec_id}")
+def meeting_by_recommendation(rec_id: int):
+    meeting = store.latest_meeting(rec_id)
+    if meeting is None:
+        return {}
+    return _meeting_payload(meeting)
+
+
+# --------------------------------------------------------------------------
+# Front-end pages (driven by real browser automation in tests/test_e2e_playwright.py)
+# --------------------------------------------------------------------------
+@app.get("/mini", response_class=HTMLResponse)
+def mini_page():
+    return MINI_HTML
+
+
+@app.get("/workbench", response_class=HTMLResponse)
+def workbench_page():
+    return WORKBENCH_HTML
 
 
 # --------------------------------------------------------------------------

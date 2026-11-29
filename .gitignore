@@ -7,3 +7,9 @@ PROBLEM.json
 AC.md
 REQUIREMENT.md
 clean/
+node_modules/
+solution_text.md
+submit.json
+verify.json
+message.json
+HANDOFF.md

@@ -129,7 +129,7 @@
           }
         ],
         "room_booking_ref": "STUB-ROOM-5CBFF771",
-        "held_at": "2026-11-29T12:30:11.813019+00:00",
+        "held_at": "2026-11-29T13:04:23.601698+00:00",
         "minutes_summary": null,
         "minutes_next_step": null
       },
@@ -153,7 +153,7 @@
           }
         ],
         "room_booking_ref": "STUB-ROOM-5CBFF771",
-        "held_at": "2026-11-29T12:30:11.813019+00:00",
+        "held_at": "2026-11-29T13:04:23.601698+00:00",
         "minutes_summary": "双方就资源对接达成初步意向",
         "minutes_next_step": "下周二提供合作清单"
       },
@@ -176,7 +176,7 @@
             "kind": "matchmaking_minutes",
             "text": "对接纪要已保存：双方就资源对接达成初步意向；下一步：下周二提供合作清单",
             "record_id": 501,
-            "created_at": "2026-11-29T12:30:11.824632+00:00"
+            "created_at": "2026-11-29T13:04:23.610396+00:00"
           }
         ]
       },
@@ -189,7 +189,7 @@
             "kind": "matchmaking_minutes",
             "text": "对接纪要已保存：双方就资源对接达成初步意向；下一步：下周二提供合作清单",
             "record_id": 501,
-            "created_at": "2026-11-29T12:30:11.824632+00:00"
+            "created_at": "2026-11-29T13:04:23.610396+00:00"
           }
         ]
       }

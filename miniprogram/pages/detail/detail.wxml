@@ -1,0 +1,17 @@
+<view class="page">
+  <view class="card">
+    <view class="title">推荐详情</view>
+    <view class="row">推荐编号：<text id="rec-id">{{recId}}</text></view>
+    <view class="row">我的企业：<text id="viewer">{{viewerOrgId}}</text></view>
+    <view class="row">当前意向：<text id="intention" class="tag">{{intention}}</text></view>
+    <view class="row" wx:if="{{isClosed}}">关闭原因：<text id="close-reason">{{closeReason}}</text></view>
+    <view class="btns">
+      <button id="btn-interested" class="yes" bindtap="onInterested">感兴趣</button>
+      <button id="btn-declined" class="no" bindtap="onDeclined">暂不考虑</button>
+    </view>
+  </view>
+  <view class="card">
+    <view class="title">对方联系方式</view>
+    <view id="contact-box" class="{{contact ? 'contact' : 'hidden'}}">{{contactText}}</view>
+  </view>
+</view>

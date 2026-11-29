@@ -1,0 +1,11 @@
+{
+  "description": "会员小程序 推荐详情 测试夹具（虚构数据）",
+  "miniprogramRoot": "./",
+  "setting": {
+    "urlCheck": false,
+    "es6": true
+  },
+  "appid": "touristappid",
+  "projectname": "clawhunt-2773-miniprogram-fixture",
+  "compileType": "miniprogram"
+}

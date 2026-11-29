@@ -1,0 +1,11 @@
+.page{padding:16px;background:#f2f3f5;min-height:100vh}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px}
+.title{font-weight:bold;font-size:32rpx;margin-bottom:12rpx}
+.row{color:#333;margin:8rpx 0;font-size:28rpx}
+.tag{background:#eef4ff;color:#1d4ed8;border-radius:10rpx;padding:2rpx 12rpx}
+.btns{margin-top:16rpx}
+button{display:inline-block;margin-right:16rpx}
+.yes{background:#07c160;color:#fff}
+.no{background:#eee;color:#333}
+.contact{color:#0a7d33;font-weight:bold}
+.hidden{color:#c0392b}

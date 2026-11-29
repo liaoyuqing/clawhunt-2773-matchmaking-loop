@@ -1,0 +1,10 @@
+{
+  "pages": [
+    "pages/detail/detail"
+  ],
+  "window": {
+    "navigationBarTitleText": "会员小程序",
+    "navigationBarBackgroundColor": "#204e8c",
+    "navigationBarTextStyle": "white"
+  }
+}
