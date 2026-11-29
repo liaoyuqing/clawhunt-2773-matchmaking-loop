@@ -1,0 +1,16 @@
+AC | item | expected | actual | evidence
+----------------------------------------------------------------------------------------------------
+AC1 | 甲 intention 回流中台 | interested | interested | states.json#ac1.intention_a
+AC1 | 乙 intention 回流中台 | declined | declined | states.json#ac1.intention_b
+AC1 | 乙 recommendation 关闭 | True | True | states.json#ac1.intention_b
+AC1 | 乙 关闭原因 | 会员暂不考虑 | 会员暂不考虑 | states.json#ac1.intention_b
+AC2 | 确认前 甲方看不到乙方联系方式 | True | True | states.json#ac2.before_viewer_1001
+AC2 | 确认前 乙方看不到甲方联系方式 | True | True | states.json#ac2.before_viewer_1002
+AC2 | 确认后 甲方可见乙方联系方式 | 13800000002 | 乙方联系人-虚构-13800000002 | states.json#ac2.after_viewer_1001
+AC2 | 确认后 乙方可见甲方联系方式 | 13800000001 | 甲方联系人-虚构-13800000001 | states.json#ac2.after_viewer_1002
+AC3 | 对接记录类型 | matchmaking_meeting | matchmaking_meeting | states.json#ac2.meeting_created
+AC3 | 初始状态 | scheduled | scheduled | states.json#ac2.meeting_created
+AC3 | 会后状态 | held | held | states.json#ac3.held
+AC3 | 房间预订桩引用 | STUB-ROOM-* | STUB-ROOM-5CBFF771 | states.json#ac2.meeting_created
+AC3 | 甲方时间线增量 | 1 | 1 | states.json#ac3
+AC3 | 乙方时间线增量 | 1 | 1 | states.json#ac3

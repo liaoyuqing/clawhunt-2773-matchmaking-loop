@@ -1,0 +1,198 @@
+{
+  "seeded": {
+    "recommendation_ids": [
+      101,
+      102
+    ]
+  },
+  "steps": {
+    "ac1": {
+      "intention_a": {
+        "recommendation_id": 101,
+        "publish_org_id": 1001,
+        "target_org_id": 1002,
+        "intention": "interested",
+        "is_closed": false,
+        "close_reason": null
+      },
+      "intention_b": {
+        "recommendation_id": 102,
+        "publish_org_id": 1001,
+        "target_org_id": 1002,
+        "intention": "declined",
+        "is_closed": true,
+        "close_reason": "会员暂不考虑"
+      },
+      "notifications": {
+        "items": [
+          {
+            "kind": "intention",
+            "recommendation_id": 101,
+            "org_id": 1001,
+            "state": "interested"
+          },
+          {
+            "kind": "intention",
+            "recommendation_id": 102,
+            "org_id": 1002,
+            "state": "declined"
+          }
+        ]
+      }
+    },
+    "ac2": {
+      "meeting_created": {
+        "id": 501,
+        "record_type": "matchmaking_meeting",
+        "status": "scheduled",
+        "recommendation_id": 101,
+        "publisher_org_id": 1001,
+        "partner_org_id": 1002,
+        "scheduled_at": "2026-12-02T14:30:00+00:00",
+        "meeting_format": "room",
+        "participants": [
+          {
+            "org_id": 1001,
+            "name": "甲方联系人"
+          },
+          {
+            "org_id": 1002,
+            "name": "乙方联系人"
+          }
+        ],
+        "room_booking_ref": "STUB-ROOM-5CBFF771",
+        "held_at": null,
+        "minutes_summary": null,
+        "minutes_next_step": null
+      },
+      "before_viewer_1001": {
+        "recommendation_id": 101,
+        "viewer_org_id": 1001,
+        "counterpart_org_id": 1002,
+        "intention": "interested",
+        "is_closed": false,
+        "close_reason": null,
+        "both_confirmed": false,
+        "own_contact": "甲方联系人-虚构-13800000001"
+      },
+      "before_viewer_1002": {
+        "recommendation_id": 101,
+        "viewer_org_id": 1002,
+        "counterpart_org_id": 1001,
+        "intention": "interested",
+        "is_closed": false,
+        "close_reason": null,
+        "both_confirmed": false,
+        "own_contact": "乙方联系人-虚构-13800000002"
+      },
+      "after_viewer_1001": {
+        "recommendation_id": 101,
+        "viewer_org_id": 1001,
+        "counterpart_org_id": 1002,
+        "intention": "interested",
+        "is_closed": false,
+        "close_reason": null,
+        "both_confirmed": true,
+        "own_contact": "甲方联系人-虚构-13800000001",
+        "contact": "乙方联系人-虚构-13800000002"
+      },
+      "after_viewer_1002": {
+        "recommendation_id": 101,
+        "viewer_org_id": 1002,
+        "counterpart_org_id": 1001,
+        "intention": "interested",
+        "is_closed": false,
+        "close_reason": null,
+        "both_confirmed": true,
+        "own_contact": "乙方联系人-虚构-13800000002",
+        "contact": "甲方联系人-虚构-13800000001"
+      }
+    },
+    "ac3": {
+      "held": {
+        "id": 501,
+        "record_type": "matchmaking_meeting",
+        "status": "held",
+        "recommendation_id": 101,
+        "publisher_org_id": 1001,
+        "partner_org_id": 1002,
+        "scheduled_at": "2026-12-02T14:30:00+00:00",
+        "meeting_format": "room",
+        "participants": [
+          {
+            "org_id": 1001,
+            "name": "甲方联系人"
+          },
+          {
+            "org_id": 1002,
+            "name": "乙方联系人"
+          }
+        ],
+        "room_booking_ref": "STUB-ROOM-5CBFF771",
+        "held_at": "2026-11-29T12:30:11.813019+00:00",
+        "minutes_summary": null,
+        "minutes_next_step": null
+      },
+      "minutes": {
+        "id": 501,
+        "record_type": "matchmaking_meeting",
+        "status": "held",
+        "recommendation_id": 101,
+        "publisher_org_id": 1001,
+        "partner_org_id": 1002,
+        "scheduled_at": "2026-12-02T14:30:00+00:00",
+        "meeting_format": "room",
+        "participants": [
+          {
+            "org_id": 1001,
+            "name": "甲方联系人"
+          },
+          {
+            "org_id": 1002,
+            "name": "乙方联系人"
+          }
+        ],
+        "room_booking_ref": "STUB-ROOM-5CBFF771",
+        "held_at": "2026-11-29T12:30:11.813019+00:00",
+        "minutes_summary": "双方就资源对接达成初步意向",
+        "minutes_next_step": "下周二提供合作清单"
+      },
+      "tl_pub_before": {
+        "org_id": 1001,
+        "count": 0,
+        "items": []
+      },
+      "tl_tgt_before": {
+        "org_id": 1002,
+        "count": 0,
+        "items": []
+      },
+      "tl_pub_after": {
+        "org_id": 1001,
+        "count": 1,
+        "items": [
+          {
+            "id": 901,
+            "kind": "matchmaking_minutes",
+            "text": "对接纪要已保存：双方就资源对接达成初步意向；下一步：下周二提供合作清单",
+            "record_id": 501,
+            "created_at": "2026-11-29T12:30:11.824632+00:00"
+          }
+        ]
+      },
+      "tl_tgt_after": {
+        "org_id": 1002,
+        "count": 1,
+        "items": [
+          {
+            "id": 902,
+            "kind": "matchmaking_minutes",
+            "text": "对接纪要已保存：双方就资源对接达成初步意向；下一步：下周二提供合作清单",
+            "record_id": 501,
+            "created_at": "2026-11-29T12:30:11.824632+00:00"
+          }
+        ]
+      }
+    }
+  }
+}
