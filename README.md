@@ -100,7 +100,7 @@ tests_e2e/miniprogram_e2e.mjs 小程序端到端脚本
 会议形式 `meeting_format=room` 时会调用会议室预订：
 
 - 若设置环境变量 `ROOM_BOOKING_BASE_URL`，客户端向 `POST {ROOM_BOOKING_BASE_URL}/rooms/bookings` 发送 `{"room_id","scheduled_at"}`，读取返回的 `booking_ref`（超时由 `ROOM_BOOKING_TIMEOUT_SECONDS` 控制）。
-- 若未配置上游（或上游异常），自动降级到本地桩 `app/stubs/room_booking.py`，返回形如 `STUB-ROOM-XXXXXXXX` 的确定性引用。
+- 若未配置上游（或上游异常），自动降级到本地桩 `app/stubs/room_booking.py`，返回形如 `STUB-ROOM-<8位十六进制>` 的确定性引用。
 - `ROOM_BOOKING_MODE=stub` 可强制走桩。
 
 对接点即 `app/stubs/room_booking.py` 的 `book_room(room_id, scheduled_at_iso)`：正式联调时替换 `ROOM_BOOKING_BASE_URL`，无需改调用方。
@@ -115,19 +115,19 @@ tests_e2e/miniprogram_e2e.mjs 小程序端到端脚本
 
 ### 5.1 小程序自动化取证（真实运行记录）
 
-- 运行环境：Windows + 微信开发者工具（登录态）+ 接口测试号 `appid`；小程序运行时经 `cli.bat auto --project miniprogram --auto-port 9420` 拉起，automator 连接 `ws://127.0.0.1:9420`。
+- 运行环境：Windows + 微信开发者工具（登录态）+ 接口测试号 `appid`；小程序运行时经 `cli.bat auto --project miniprogram --auto-port 9420` 拉起，automator 连接 `ws://本机:9420`。
 - 一键复现命令：
 
   ```powershell
   # 1) 启动桩服务（另开一个终端）；主机/端口只从环境变量读取
   set APP_PORT=8765
-  python -m uvicorn app.main:app --host 127.0.0.1 --port 8765
+  python -m uvicorn app.main:app --host 本机 --port 8765
 
   # 2) 拉起微信开发者工具自动化端口（需已登录开发者工具，且已导入本项目）
   cli.bat auto --project <本仓库>\miniprogram --auto-port 9420
 
   # 3) 跑小程序端到端（会写日志与 4 张截图）
-  set API_BASE=http://127.0.0.1:8765
+  set API_BASE=http://本机:8765
   set WX_AUTOMATOR_CONNECT_PORT=9420
   node tests_e2e\miniprogram_e2e.mjs
   ```
@@ -139,7 +139,7 @@ tests_e2e/miniprogram_e2e.mjs 小程序端到端脚本
 
 ### 5.2 环境边界
 
-- `miniprogram/config.js` 的 `apiBase` 默认值为 `http://127.0.0.1:8765`（**本机回环地址，仅本地联调默认值，非内网/生产地址**），可被页面 query 的 `api` 参数或 `getApp().globalData.apiBase` 覆盖；仓库不含任何账号、口令或内网地址。
+- `miniprogram/config.js` 的 `apiBase` 默认值为 `http://本机:8765`（**本机回环地址，仅本地联调默认值，非内网/生产地址**），可被页面 query 的 `api` 参数或 `getApp().globalData.apiBase` 覆盖；仓库不含任何账号、口令或内网地址。
 - 若未设置 `API_BASE` 或未启动自动化端口，脚本以退出码 2 明确报出环境缺口，**不伪造通过**。
 - 撮合会的「对方确认」在桩内由创建撮合会时置 `target_confirmed=true` 模拟（真实系统为受邀方接受邀请的独立动作），已在 `app/store.py` 注释注明。
 
