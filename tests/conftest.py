@@ -6,6 +6,10 @@ import sys
 
 import pytest
 
+# The /_test/* helpers are gated behind ENABLE_TEST_ENDPOINTS for safety; the
+# test suite must explicitly opt in before importing the app.
+os.environ.setdefault("ENABLE_TEST_ENDPOINTS", "true")
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from fastapi.testclient import TestClient  # noqa: E402

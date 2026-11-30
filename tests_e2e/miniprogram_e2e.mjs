@@ -25,8 +25,17 @@ const SHOT_DIR = process.env.MP_SHOT_DIR || path.join(ROOT, "docs", "checks", "m
 const LOG_PATH = process.env.MP_LOG || path.join(ROOT, "docs", "checks", "mp-e2e.log");
 
 async function loadAutomator() {
-  const req = createRequire(path.join(ROOT, "miniprogram", "package.json"));
-  return (await import(pathToFileURL(req.resolve("miniprogram-automator")).href)).default;
+  // 优先用仓库根的 package.json（npm install 安装 miniprogram-automator），
+  // 回落到 miniprogram/ 子目录的依赖，任一存在即可。
+  const candidates = [path.join(ROOT, "package.json"), path.join(ROOT, "miniprogram", "package.json")];
+  let lastErr;
+  for (const pj of candidates) {
+    try {
+      const req = createRequire(pj);
+      return (await import(pathToFileURL(req.resolve("miniprogram-automator")).href)).default;
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr;
 }
 
 const lines = [];

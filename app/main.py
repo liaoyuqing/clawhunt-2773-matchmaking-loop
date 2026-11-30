@@ -25,6 +25,9 @@ from typing import List
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import HTMLResponse
 
+from fastapi import Depends
+
+from .config import settings
 from .models import (
     IntentionState,
     IntentionUpdate,
@@ -38,6 +41,16 @@ from .store import store
 from .webapp import MINI_HTML, WORKBENCH_HTML
 
 app = FastAPI(title="Memberspace Matchmaking Closed Loop (stub)")
+
+
+def require_test_enabled() -> None:
+    """Gate for the destructive /_test/* helpers.
+
+    Returns 404 (not 403) when disabled so the endpoints are indistinguishable
+    from non-existent in a production deployment.
+    """
+    if not settings.enable_test_endpoints:
+        raise HTTPException(status_code=404, detail="Not Found")
 
 
 def _rec_or_404(rec_id: int):
@@ -214,7 +227,7 @@ def workbench_page():
 # --------------------------------------------------------------------------
 # Test/dev helpers
 # --------------------------------------------------------------------------
-@app.post("/api/v1/_test/seed")
+@app.post("/api/v1/_test/seed", dependencies=[Depends(require_test_enabled)])
 def seed():
     store.reset()
     # Enterprise 甲 (org 1001, publisher) and enterprise 乙 (org 1002, target)
@@ -231,7 +244,7 @@ def seed():
     return {"recommendation_ids": [rec_a.id, rec_b.id]}
 
 
-@app.post("/api/v1/_test/reset")
+@app.post("/api/v1/_test/reset", dependencies=[Depends(require_test_enabled)])
 def reset():
     store.reset()
     return {"ok": True}

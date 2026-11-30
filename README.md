@@ -30,6 +30,8 @@ python -m playwright install chromium
 python -m pytest -v
 ```
 
+> 说明：`/_test/seed`、`/_test/reset` 等测试辅助接口**默认关闭**（`ENABLE_TEST_ENDPOINTS=false`，关闭时返回 404）；`tests/conftest.py` 已自动设置 `ENABLE_TEST_ENDPOINTS=true`，故 `pytest` 直接可跑，生产部署不会暴露破坏性入口。
+
 预期输出：`10 passed`（详见 `docs/checks/pytest-verbose.log`；另有从公开仓库匿名下载的干净副本运行结果 `docs/checks/clean-pytest.log`，同样全部通过、退出码 0）。
 
 启动桩服务（可选，手动联调 / 跑小程序端到端时用；**主机与端口只从环境变量读取**）：
@@ -120,13 +122,18 @@ tests_e2e/miniprogram_e2e.mjs 小程序端到端脚本
 
   ```powershell
   # 1) 启动桩服务（另开一个终端）；主机/端口只从环境变量读取
+  #    本地 E2E 需要显式打开测试辅助接口（默认关闭，生产不设置）
   set APP_PORT=8765
+  set ENABLE_TEST_ENDPOINTS=true
   python -m uvicorn app.main:app --host 本机 --port 8765
 
-  # 2) 拉起微信开发者工具自动化端口（需已登录开发者工具，且已导入本项目）
+  # 2) 安装小程序自动化依赖（仓库根 package.json 已声明 miniprogram-automator）
+  npm install
+
+  # 3) 拉起微信开发者工具自动化端口（需已登录开发者工具，且已导入本项目）
   cli.bat auto --project <本仓库>\miniprogram --auto-port 9420
 
-  # 3) 跑小程序端到端（会写日志与 4 张截图）
+  # 4) 跑小程序端到端（会写日志与 4 张截图）
   set API_BASE=http://本机:8765
   set WX_AUTOMATOR_CONNECT_PORT=9420
   node tests_e2e\miniprogram_e2e.mjs

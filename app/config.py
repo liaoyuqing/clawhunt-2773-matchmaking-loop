@@ -29,6 +29,15 @@ class Settings:
             return 3.0
 
     @property
+    def enable_test_endpoints(self) -> bool:
+        """Test-only /_test/* helpers are mounted only when explicitly enabled.
+
+        Default off so a production deployment exposes no destructive reset/seed
+        endpoint. Must be set to "true" for the local test suite / E2E only.
+        """
+        return _env("ENABLE_TEST_ENDPOINTS", "false").lower() in ("1", "true", "yes", "on")
+
+    @property
     def room_booking_mode(self) -> str:
         """auto -> call upstream when configured, else local stub; stub -> force stub."""
         return _env("ROOM_BOOKING_MODE", "auto").lower()

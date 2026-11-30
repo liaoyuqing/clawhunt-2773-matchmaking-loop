@@ -1,0 +1,13 @@
+{
+  "name": "clawhunt-2773-miniprogram-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "会员空间平台 闭环三 E2E 夹具：pytest（接口）+ Playwright（浏览器）+ miniprogram-automator（真实微信开发者工具）",
+  "scripts": {
+    "setup:mp": "npm install",
+    "test:mp": "node tests_e2e/miniprogram_e2e.mjs"
+  },
+  "devDependencies": {
+    "miniprogram-automator": "^0.12.0"
+  }
+}
