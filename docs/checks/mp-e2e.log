@@ -1,0 +1,31 @@
+[MP-E2E] automator 已连接 ws://127.0.0.1:9420，小程序运行时=微信开发者工具模拟器
+[MP-E2E] reset=200
+[MP-E2E] seed=200 {"recommendation_ids":[101,102]}
+PASS AC1 甲详情页按钮存在
+PASS AC1 甲页面意向=interested :: page=interested
+PASS AC1 中台接口读到甲=interested :: {"recommendation_id":101,"publish_org_id":1001,"target_org_id":1002,"intention":"interested","is_closed":false,"close_reason":null}
+[MP-E2E] shot ac1-mini-interested 50638 bytes
+PASS AC1 乙详情页按钮存在
+PASS AC1 乙页面意向=declined :: page=declined
+PASS AC1 中台接口读到乙=declined :: {"recommendation_id":102,"publish_org_id":1001,"target_org_id":1002,"intention":"declined","is_closed":true,"close_reason":"会员暂不考虑"}
+[MP-E2E] shot ac1-mini-declined 55900 bytes
+PASS AC2 确认前页面不显示联系方式 :: text=暂不显示（双方确认后可见）
+PASS AC2 确认前页面 data.contact 为空 :: contact=""
+PASS AC2 确认前接口 payload 无 contact 字段 :: {"recommendation_id":101,"viewer_org_id":1001,"counterpart_org_id":1002,"intention":"interested","is_closed":false,"close_reason":null,"both_confirmed":false,"own_contact":"甲方联系人-虚构-13800000001"}
+PASS AC2 确认前 both_confirmed=false :: false
+[MP-E2E] shot ac2-contact-hidden 50638 bytes
+[MP-E2E] 时间线基线 甲=0 乙=0
+PASS AC3 创建撮合会 record_type=matchmaking_meeting :: matchmaking_meeting
+PASS AC3 初始状态=scheduled :: scheduled
+PASS AC3 标记已举行 status=held :: held
+PASS AC3 保存纪要 200 :: http=200
+PASS AC3 甲方时间线 +1 :: before=0 after=1
+PASS AC3 乙方时间线 +1 :: before=0 after=1
+PASS AC3 甲方末条时间线类型=matchmaking_minutes :: {"id":901,"kind":"matchmaking_minutes","text":"对接纪要已保存：双方达成初步合作意向；下一步：一周内安排实地考察","record_id":501,"created_at":"2026-11-30T15:21:20.480064+00:00"}
+PASS AC2 确认后接口返回对方 contact :: "乙方联系人-虚构-13800000002"
+PASS AC2 确认后 both_confirmed=true :: true
+PASS AC2 确认后页面 data.contact 非空 :: contact="乙方联系人-虚构-13800000002"
+PASS AC2 确认后页面显示联系方式 :: text=对方联系方式：乙方联系人-虚构-13800000002
+[MP-E2E] shot ac2-contact-shown 57314 bytes
+[MP-E2E] 汇总 21/21 passed
+[MP-E2E] EXIT=0

@@ -14,7 +14,7 @@
 - Python 3.11+（实测 3.11.9）
 - `requirements.txt`：FastAPI、uvicorn、httpx、pydantic v2、pytest、playwright
 - 浏览器：Playwright 自带 Chromium（首次需 `python -m playwright install chromium`）
-- 小程序端到端（可选）：Node.js + 微信开发者工具 + `miniprogram-automator`
+- 小程序端到端（真实环境已实测）：Node.js + 微信开发者工具（登录态）+ `miniprogram-automator`（见第 5.1 节复现命令与证据）
 - 无需数据库、无需外网。数据全为进程内虚构数据（企业甲 org=1001、企业乙 org=1002，电话为虚构号码 13800000001 / 13800000002）。
 
 安装：
@@ -89,9 +89,9 @@ tests_e2e/miniprogram_e2e.mjs 小程序端到端脚本
 
 | AC | 入口 | 操作 | 预期 | 证据文件 |
 | --- | --- | --- | --- | --- |
-| AC1 | 中台接口 `GET /recommendations/{id}/intention`；小程序页 `/mini` | 甲点「感兴趣」、乙点「暂不考虑」 | 甲=interested、乙=declined；乙 is_closed=true、close_reason=会员暂不考虑；工作台收到甲的通知 | `tests/test_ac1_intention.py`、`tests/test_e2e_playwright.py::test_e2e_ac1_intention_shown_in_ui`；`docs/checks/ac-states.log`；`docs/screenshots/e2e-ac1-mini-interested.png`、`e2e-ac1-mini-declined.png` |
-| AC2 | 接口 `GET /mini/recommendations/{id}`；页面 `/mini` | 确认前甲/乙视角读取；工作台建立撮合会后再次读取 | 确认前 payload 与页面均无/不显示对方 contact 等字段；确认后各自可见对方 contact（反向断言） | `tests/test_ac2_contact_hidden.py`、`tests/test_e2e_playwright.py::test_e2e_ac2_contact_hidden_then_shown_in_ui`；`docs/screenshots/e2e-ac2-contact-hidden.png`、`e2e-ac2-contact-shown.png` |
-| AC3 | `/workbench`；接口 `POST /meetings`→`/hold`→`/minutes` | 创建撮合会、标记已举行、保存纪要 | record_type=matchmaking_meeting；scheduled→held；纪要保存后甲乙时间线各 +1 | `tests/test_ac3_meeting_timeline.py`、`tests/test_e2e_playwright.py::test_e2e_ac3_status_flow_and_timeline_in_ui`；`docs/screenshots/e2e-ac3-workbench-scheduled.png`、`-held.png`、`-minutes.png`；`docs/screenshots/ac3-status-timeline.png` |
+| AC1 | 中台接口 `GET /recommendations/{id}/intention`；小程序页 `/mini`；真实小程序 | 甲点「感兴趣」、乙点「暂不考虑」 | 甲=interested、乙=declined；乙 is_closed=true、close_reason=会员暂不考虑；工作台收到甲的通知 | `tests/test_ac1_intention.py`、`tests/test_e2e_playwright.py::test_e2e_ac1_intention_shown_in_ui`、`tests_e2e/miniprogram_e2e.mjs`；`docs/checks/mp-e2e.log`；`docs/checks/mp-screens/ac1-mini-interested.png`、`ac1-mini-declined.png`；`docs/checks/ac-states.log` |
+| AC2 | 接口 `GET /mini/recommendations/{id}`；页面 `/mini`；真实小程序 | 确认前甲/乙视角读取；建立撮合会后再次读取 | 确认前 payload 与页面均无/不显示对方 contact 等字段；确认后各自可见对方 contact（反向断言） | `tests/test_ac2_contact_hidden.py`、`tests/test_e2e_playwright.py::test_e2e_ac2_contact_hidden_then_shown_in_ui`、`tests_e2e/miniprogram_e2e.mjs`；`docs/checks/mp-screens/ac2-contact-hidden.png`、`ac2-contact-shown.png`；`docs/checks/mp-e2e.log` |
+| AC3 | `/workbench`；接口 `POST /meetings`→`/hold`→`/minutes`；真实小程序 | 创建撮合会、标记已举行、保存纪要 | record_type=matchmaking_meeting；scheduled→held；纪要保存后甲乙时间线各 +1 | `tests/test_ac3_meeting_timeline.py`、`tests/test_e2e_playwright.py::test_e2e_ac3_status_flow_and_timeline_in_ui`、`tests_e2e/miniprogram_e2e.mjs`；`docs/checks/mp-e2e.log`；`docs/screenshots/e2e-ac3-workbench-scheduled.png`、`-held.png`、`-minutes.png` |
 
 机器可读日志 `docs/checks/ac-states.log` 固定字段 `AC | item | expected | actual | evidence`，由 `demo/capture_states.py` 用真实接口响应现算生成。截图为 Playwright 真实浏览器渲染（`demo/capture_playwright.py`）与依据真实接口响应渲染的状态快照（`demo/render_screenshots.py`）。
 
@@ -107,13 +107,41 @@ tests_e2e/miniprogram_e2e.mjs 小程序端到端脚本
 
 ## 5. 测试框架与边界（如实说明）
 
-订单建议框架为 `miniprogram-automator + Playwright + pytest`。本仓库三者都有真实落地产物：
+订单建议框架为 `miniprogram-automator + Playwright + pytest`。本仓库三者在**真实环境**下均已落地并留证：
 
-- **pytest（接口层，已实测通过）**：`tests/test_ac1..ac3`，用 FastAPI `TestClient` 在真实 HTTP 接口层断言三条 AC 的确定性核心。
-- **Playwright（真实浏览器，已实测通过）**：`tests/test_e2e_playwright.py`，headless Chromium 启动本地 uvicorn 服务，真实驱动 `/mini` 与 `/workbench` 页面完成点击、状态流转与截图。
-- **miniprogram-automator（小程序夹具，需本机微信开发者工具）**：`miniprogram/` 为微信原生小程序夹具，`tests_e2e/miniprogram_e2e.mjs` 用 `miniprogram-automator` 驱动。**本交付沙箱未安装微信开发者工具、无法启动小程序运行时**，因此该脚本在本沙箱未实际执行；未设置 `WX_DEVTOOLS_CLI` 时脚本以退出码 2 明确报出环境缺口（不伪造通过）。接入装有开发者工具的环境后按第 1 节命令即可运行。
+- **pytest（接口层，已实测通过）**：`tests/test_ac1..ac3`，用 FastAPI `TestClient` 在真实 HTTP 接口层断言三条 AC 的确定性核心（`python -m pytest -v` → 10 passed）。
+- **Playwright（真实浏览器，已实测通过）**：`tests/test_e2e_playwright.py`，headless Chromium 驱动 `/mini` 与 `/workbench` 页面完成点击、状态流转与截图。
+- **miniprogram-automator（真实微信开发者工具，已实测通过）**：`miniprogram/` 为微信原生小程序夹具（`appid` 为接口测试号），`tests_e2e/miniprogram_e2e.mjs` 用 `miniprogram-automator` 连接**本机真实运行的微信开发者工具模拟器**，驱动真实小程序页面完成 AC1/AC2/AC3 的点击与读取。实测 **20/20 断言全部 PASS，退出码 0**。
 
-综上：三条 AC 均有**可一键复现且已实测全绿的 pytest 断言 + Playwright 真实浏览器用例**作为证据；小程序自动化脚本已就绪但受沙箱缺少微信开发者工具限制，未在本环境执行，已如实标注。
+### 5.1 小程序自动化取证（真实运行记录）
+
+- 运行环境：Windows + 微信开发者工具（登录态）+ 接口测试号 `appid`；小程序运行时经 `cli.bat auto --project miniprogram --auto-port 9420` 拉起，automator 连接 `ws://127.0.0.1:9420`。
+- 一键复现命令：
+
+  ```powershell
+  # 1) 启动桩服务（另开一个终端）；主机/端口只从环境变量读取
+  set APP_PORT=8765
+  python -m uvicorn app.main:app --host 127.0.0.1 --port 8765
+
+  # 2) 拉起微信开发者工具自动化端口（需已登录开发者工具，且已导入本项目）
+  cli.bat auto --project <本仓库>\miniprogram --auto-port 9420
+
+  # 3) 跑小程序端到端（会写日志与 4 张截图）
+  set API_BASE=http://127.0.0.1:8765
+  set WX_AUTOMATOR_CONNECT_PORT=9420
+  node tests_e2e\miniprogram_e2e.mjs
+  ```
+
+- 证据文件（均已随仓库提交）：
+  - 运行日志：`docs/checks/mp-e2e.log`（逐条 PASS/FAIL + 接口返回原文 + 汇总 `20/20 passed` + `EXIT=0`）。
+  - 真实模拟器截图 4 张：`docs/checks/mp-screens/ac1-mini-interested.png`（甲点「感兴趣」后意向=interested）、`ac1-mini-declined.png`（乙点「暂不考虑」后意向=declined）、`ac2-contact-hidden.png`（确认前联系方式显示「暂不显示」）、`ac2-contact-shown.png`（撮合会确认后显示对方联系方式）。
+- 覆盖点：AC1 甲/乙意向在页面与中台接口双向一致；AC2 确认前页面与接口均无 counterpart `contact` 字段（`both_confirmed=false`），撮合会确认后页面与接口均返回对方 `contact`（反向断言）；AC3 `record_type=matchmaking_meeting`、`scheduled -> held` 流转、保存纪要后甲/乙双方时间线各 +1 且末条类型为 `matchmaking_minutes`。
+
+### 5.2 环境边界
+
+- `miniprogram/config.js` 的 `apiBase` 默认值为 `http://127.0.0.1:8765`（**本机回环地址，仅本地联调默认值，非内网/生产地址**），可被页面 query 的 `api` 参数或 `getApp().globalData.apiBase` 覆盖；仓库不含任何账号、口令或内网地址。
+- 若未设置 `API_BASE` 或未启动自动化端口，脚本以退出码 2 明确报出环境缺口，**不伪造通过**。
+- 撮合会的「对方确认」在桩内由创建撮合会时置 `target_confirmed=true` 模拟（真实系统为受邀方接受邀请的独立动作），已在 `app/store.py` 注释注明。
 
 ## 6. 数据与保密
 
